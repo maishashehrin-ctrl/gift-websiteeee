@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      padding: 30px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .gift-wrap {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 35px;
+      animation: bounce 1.4s infinite;
+    }
+
+    .gift-wrap.opening {
+      animation: none;
+    }
+
+    .box {
+      position: absolute;
+      bottom: 0;
+      left: 15px;
+      width: 160px;
+      height: 130px;
+      background: #ff3366;
+      border-radius: 8px;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .box::before {
+      content: "";
+      position: absolute;
+      left: 65px;
+      top: 0;
+      width: 30px;
+      height: 130px;
+      background: #ffd700;
+    }
+
+    .box::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50px;
+      width: 160px;
+      height: 30px;
+      background: #ffd700;
+    }
+
+    .lid {
+      position: absolute;
+      top: 35px;
+      left: 5px;
+      width: 180px;
+      height: 45px;
+      background: #ff1f5b;
+      border-radius: 8px;
+      z-index: 3;
+      transform-origin: left center;
+      transition: transform 0.8s ease, top 0.8s ease;
+    }
+
+    .lid::before {
+      content: "";
+      position: absolute;
+      left: 75px;
+      top: 0;
+      width: 30px;
+      height: 45px;
+      background: #ffd700;
+    }
+
+    .bow-left,
+    .bow-right {
+      position: absolute;
+      top: -36px;
+      width: 55px;
+      height: 45px;
+      border: 8px solid #ffd700;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .bow-left {
+      left: 42px;
+      transform: rotate(-25deg);
+    }
+
+    .bow-right {
+      right: 42px;
+      transform: rotate(25deg);
+    }
+
+    .gift-wrap.opening .lid {
+      top: -15px;
+      transform: rotate(-25deg) translate(-30px, -45px);
+    }
+
+    .sparkle {
+      position: absolute;
+      top: 75px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    .gift-wrap.opening .sparkle {
+      animation: sparkle 0.9s ease forwards;
+    }
+
+    .sparkle:nth-child(4) { transform: translate(-70px, 10px); }
+    .sparkle:nth-child(5) { transform: translate(50px, -10px); animation-delay: 0.1s; }
+    .sparkle:nth-child(6) { transform: translate(-20px, -45px); animation-delay: 0.2s; }
+    .sparkle:nth-child(7) { transform: translate(25px, -55px); animation-delay: 0.3s; }
+
+    @keyframes sparkle {
+      0% { opacity: 0; transform: scale(0.4); }
+      50% { opacity: 1; }
+      100% { opacity: 0; transform: scale(1.8); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    button {
+      display: block;
+      width: 240px;
+      margin: 14px auto;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4f87;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(255, 79, 135, 0.35);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .rose-area {
+      position: relative;
+      width: 290px;
+      height: 430px;
+      margin: auto;
+      animation: fadeIn 0.9s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .message {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      color: #d6003d;
+      padding: 16px 20px;
+      border-radius: 25px;
+      font-size: 19px;
+      font-weight: bold;
+      width: 270px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      animation: popUp 0.9s ease forwards;
+    }
+
+    .message::after {
+      content: "";
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 14px 12px 0 12px;
+      border-style: solid;
+      border-color: white transparent transparent transparent;
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: translateX(-50%) translateY(20px) scale(0.8); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    .rose {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .flower {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: auto;
+      animation: bloom 1.1s ease forwards;
+    }
+
+    @keyframes bloom {
+      from { transform: scale(0.2); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .petal {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      background: #e60026;
+      border-radius: 64px 0 64px 0;
+      top: 38px;
+      left: 38px;
+      transform-origin: 32px 32px;
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg) translateY(-38px); }
+    .petal:nth-child(2) { transform: rotate(45deg) translateY(-38px); }
+    .petal:nth-child(3) { transform: rotate(90deg) translateY(-38px); }
+    .petal:nth-child(4) { transform: rotate(135deg) translateY(-38px); }
+    .petal:nth-child(5) { transform: rotate(180deg) translateY(-38px); }
+    .petal:nth-child(6) { transform: rotate(225deg) translateY(-38px); }
+    .petal:nth-child(7) { transform: rotate(270deg) translateY(-38px); }
+    .petal:nth-child(8) { transform: rotate(315deg) translateY(-38px); }
+
+    .center {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      background: #8b0000;
+      border-radius: 50%;
+      top: 46px;
+      left: 46px;
+      z-index: 2;
+    }
+
+    .stem {
+      width: 8px;
+      height: 220px;
+      background: #168c3a;
+      margin: -8px auto 0;
+      border-radius: 10px;
+    }
+
+    .leaf {
+      position: absolute;
+      width: 70px;
+      height: 35px;
+      background: #25a848;
+      border-radius: 0 70px 0 70px;
+      bottom: 95px;
+    }
+
+    .leaf.left {
+      left: 60px;
+      transform: rotate(-35deg);
+    }
+
+    .leaf.right {
+      right: 60px;
+      transform: rotate(215deg);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="page1" class="page active">
+    <div id="gift" class="gift-wrap">
+      <div class="box"></div>
+      <div class="lid">
+        <div class="bow-left"></div>
+        <div class="bow-right"></div>
+      </div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+    </div>
+
+    <button id="btn1">Open it</button>
+    <button id="btn2">Definitely open it!!</button>
+  </div>
+
+  <div id="page2" class="page">
+    <div class="rose-area">
+      <div class="message">Here's a Flower for the prettiest boy 🌹</div>
+
+      <div class="rose">
+        <div class="flower">
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="center"></div>
+        </div>
+        <div class="stem"></div>
+      </div>
+
+      <div class="leaf left"></div>
+      <div class="leaf right"></div>
+    </div>
+  </div>
+
+  <script>
+    function openGift() {
+      const gift = document.getElementById("gift");
+      const page1 = document.getElementById("page1");
+      const page2 = document.getElementById("page2");
+      const btn1 = document.getElementById("btn1");
+      const btn2 = document.getElementById("btn2");
+
+      btn1.disabled = true;
+      btn2.disabled = true;
+      gift.classList.add("opening");
+
+      setTimeout(function () {
+        page1.classList.remove("active");
+        page2.classList.add("active");
+      }, 1000);
+    }
+
+    document.getElementById("btn1").addEventListener("click", openGift);
+    document.getElementById("btn2").addEventListener("click", openGift);
+  </script>
+</body>
+</html>
